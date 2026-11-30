@@ -6,7 +6,9 @@ import random
 # 1. GENERATION DES PREFERENCES
 # ============================================================
 
-def generer_preferences(n):
+def generer_preferences(n, seed=None):
+
+    rng = random.Random(seed)    # même seed = même tirage
 
     candidats = ["C" + str(i) for i in range(1, n + 1)]
     universites = ["U" + str(i) for i in range(1, n + 1)]
@@ -14,16 +16,14 @@ def generer_preferences(n):
     pref_candidats = {}
     pref_universites = {}
 
-    # Preferences de chaque candidat
     for candidat in candidats:
         classement = universites.copy()
-        random.shuffle(classement)
+        rng.shuffle(classement)
         pref_candidats[candidat] = classement
 
-    # Preferences de chaque universite
     for universite in universites:
         classement = candidats.copy()
-        random.shuffle(classement)
+        rng.shuffle(classement)
         pref_universites[universite] = classement
 
     return pref_candidats, pref_universites
