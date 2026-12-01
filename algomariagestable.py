@@ -54,10 +54,10 @@ def mariage_stable(etudiants, etablissement):
             print(liste_pref)
             print(etabl)
             #print(etabl_accept)
-            print("len(acceptes_temp[liste_pref[priorite]])" , len(acceptes_temp[liste_pref[priorite[i]]]) , "VS", "etabl[capacite]" , etabl["capacite"])
+            #print("len(acceptes_temp[liste_pref[priorite]])" , len(acceptes_temp[liste_pref[priorite[i]]]) , "VS", "etabl[capacite]" , etabl["capacite"])
         
             if len(acceptes_temp[liste_pref[priorite[i]]]) < etabl["capacite"]:
-                print("passed!")
+                #print("passed!")
                 liste_rejetee.remove(i)
                 acceptes_temp[liste_pref[priorite[i]]].append(i)
                 print("on vient d'ajouter (cas etablissement vide)", i, " à ", liste_pref[priorite[i]])
@@ -76,6 +76,7 @@ def mariage_stable(etudiants, etablissement):
                     print("on vient d'ajouter (cas etablissement plein)", i)
                     print("accepted students for ", moins_pref_index," are: " ,acceptes_temp[liste_pref[priorite[i]]])
                     print("REJETEE",liste_rejetee)
+                    priorite[moins_pref_index]+=1
                 else:
                     priorite[i]+=1 #idk wether i should make this a list for each individual candidate or not im trying this first 
                     print("priorite:", priorite)
